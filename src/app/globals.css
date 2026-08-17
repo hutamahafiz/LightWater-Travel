@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+  --font-display: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #FFF7ED;
+    --bg-secondary: #FFFFFF;
+    --papaya-900: #7C2D12;
+    --papaya-800: #9A3412;
+    --papaya-700: #C2410C;
+    --papaya-600: #EA580C;
+    --papaya-500: #F97316;
+    --papaya-400: #FB923C;
+    --papaya-200: #FED7AA;
+    --papaya-100: #FFEDD5;
+    --papaya-50: #FFF7ED;
+    
+    --amber-600: #D97706;
+    --amber-500: #F59E0B;
+    --amber-400: #FBBF24;
+    --amber-100: #FEF3C7;
+    --amber-50: #FFFBEB;
+    
+    --slate-900: #0F172A;
+    --slate-800: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-500: #10B981;
+    --emerald-100: #D1FAE5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--slate-700);
+    font-family: var(--font-inter), 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-serif, .font-display {
+    font-family: var(--font-outfit), 'Outfit', system-ui, sans-serif !important;
+    color: var(--slate-900);
+  }
+
+  h1 {
+    font-size: clamp(1.65rem, 5vw, 3.25rem);
+    line-height: 1.22 !important;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 4vw, 2.35rem);
+    line-height: 1.28 !important;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Elegant Luxury Thin Scrollbars for Desktop & Modal Containers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 247, 237, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 88, 12, 0.7);
+}
+
+/* Warm Luxury Liquid Glass & Surface Design Tokens */
+.linear-surface, .liquid-surface {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(249, 115, 22, 0.18);
+  box-shadow: 0 15px 35px -10px rgba(249, 115, 22, 0.08);
+}
+
+.liquid-glass-card {
+  background: radial-gradient(120% 120% at 50% 0%, rgba(255, 237, 213, 0.88) 0%, rgba(255, 255, 255, 0.98) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  box-shadow: 0 20px 45px -12px rgba(234, 88, 12, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.linear-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.linear-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 20px 40px -10px rgba(249, 115, 22, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Hairline borders & shortcut tags */
+.hairline-border {
+  border: 1px solid rgba(249, 115, 22, 0.15);
+}
+
+.kbd-badge {
+  background: #FFEDD5;
+  border: 1px solid #FED7AA;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: monospace;
+  font-size: 10px;
+  color: #C2410C;
+  font-weight: 700;
+}
+
+/* Custom Dropdown select reset styling */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23F97316%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem top 50%;
+  background-size: 0.65rem auto;
+  padding-right: 2.2rem !important;
+}
+
+select option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  padding: 10px;
+}
+
+/* Luxury Utilities */
+.papaya-gradient {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #F59E0B 100%);
+}
+
+.emerald-gradient {
+  background: linear-gradient(135deg, #047857 0%, #059669 50%, #10B981 100%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #FBBF24 100%);
+}
+
+.papaya-text-gradient {
+  background: linear-gradient(135deg, #EA580C 0%, #F97316 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 50%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shadow-papaya {
+  box-shadow: 0 10px 30px -5px rgba(249, 115, 22, 0.35);
+}
+
+.shadow-gold {
+  box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.3);
+}
+
+.shadow-emerald {
+  box-shadow: 0 12px 30px -8px rgba(16, 185, 129, 0.3);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Super Premium Subtle Papaya Ambient Shimmer Border Effect */
+@keyframes shimmer-border {
+  0% { border-color: rgba(249, 115, 22, 0.2); box-shadow: 0 0 10px rgba(249, 115, 22, 0.08); }
+  50% { border-color: rgba(234, 88, 12, 0.5); box-shadow: 0 0 18px rgba(249, 115, 22, 0.18); }
+  100% { border-color: rgba(249, 115, 22, 0.2); box-shadow: 0 0 10px rgba(249, 115, 22, 0.08); }
+}
+
+.gold-shimmer-border, .papaya-shimmer-border {
+  animation: shimmer-border 8s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
